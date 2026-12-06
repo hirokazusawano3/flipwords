@@ -1,0 +1,52 @@
+# FLIPWORDS — The Backwards Word Hunt
+
+A small, self-contained browser word game. Open `index.html` and play —
+no build step, no server, no network connection needed.
+
+## The wordplay at its heart
+
+Most anagram games only ask "can you make a word?" FLIPWORDS also asks
+"does it survive being read backwards?"
+
+- **FLIP WORD (×2):** if your word spelled backwards is also a real word,
+  it scores double — DRAW ↔ WARD, LOOP ↔ POOL, STAR ↔ RATS, LIVE ↔ EVIL.
+- **PALINDROME (×3):** a word that reads the same both ways — LEVEL,
+  RADAR — scores triple.
+- **FULL RACK (+50):** use every tile in a single word.
+
+That one twist changes how you look at a rack of letters: you stop seeing
+single words and start seeing pairs hiding inside each other.
+
+## Rules
+
+- 3 racks, 60 seconds each.
+- Build words of 3 or more letters. Each tile can be used at most as many
+  times as it appears on the rack.
+- A word scores `length × length`. Flip words double it, palindromes
+  triple it. Finding words back-to-back builds a streak counter.
+- Each word can only be scored once per rack.
+
+## Controls
+
+- Click / tap letter tiles to build a word, click a lit tile to remove it.
+- Or just type on the keyboard. `Enter` submits, `Backspace` deletes.
+- **Clear** empties the current guess, **Shuffle** rearranges the rack,
+  **Next rack →** skips ahead when you have squeezed a rack dry.
+
+## The racks
+
+The three racks are hand-built so flips and palindromes are genuinely
+there to be found:
+
+1. `S T A R P O O L E D W` — STAR/RATS, LOOP/POOL, DRAW/WARD, STOP/POTS…
+2. `L I V E T E A M S O N` — LIVE/EVIL, VEIL/VILE, TEAM/MEAT, TIME/MITE…
+3. `R A D A R L E V E L S` — two palindromes, RADAR and LEVEL, shuffled
+   into one rack, plus DEER/REED and LEES/SEEL.
+
+Word validation uses a built-in word list (about 1,400 common English
+words plus every flip pair and palindrome the racks can make), so the
+game works fully offline.
+
+## Files
+
+- `index.html` — the whole game: markup, styles and logic in one file.
