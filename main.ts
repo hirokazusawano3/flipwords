@@ -29,6 +29,8 @@ let score = 0;
 let flips = 0;
 let pals = 0;
 let foundCount = 0;
+let bestWord = "";
+let bestPts = 0;
 
 console.log("FLIPWORDS — The Backwards Word Hunt");
 console.log("Make words from the rack. Reverse-is-a-word = x2. Palindrome = x3. Full rack = +50.");
@@ -48,16 +50,22 @@ function promptRack(): void {
   rl.prompt();
 }
 
+function recapRack(): void {
+  if (found.size === 0) { console.log("No words found on this rack."); return; }
+  console.log("Rack recap: " + [...found].map((w) => w.toUpperCase()).join(", "));
+}
+
 function finish(): void {
   console.log("\nGame over. Final score: " + score + "  (" + foundCount + " words, " + flips + " flips, " + pals + " palindromes)");
+  if (bestWord) console.log("Best word: " + bestWord.toUpperCase() + " (" + bestPts + " pts)");
   rl.close();
 }
 
 rl.on("line", (line: string) => {
   const word = line.trim().toLowerCase();
   if (word === "quit") { finish(); return; }
-  if (word === "next") { rackIdx++; promptRack(); return; }
-  if (Date.now() - rackStart > 60000) { console.log("Time up for this rack!"); rackIdx++; promptRack(); return; }
+  if (word === "next") { recapRack(); rackIdx++; promptRack(); return; }
+  if (Date.now() - rackStart > 60000) { console.log("Time up for this rack!"); recapRack(); rackIdx++; promptRack(); return; }
   if (word.length < 3) { console.log("Too short — 3 letters or more."); rl.prompt(); return; }
   if (found.has(word)) { console.log("Already found."); rl.prompt(); return; }
   if (!fits(word, RACKS[rackIdx])) { console.log("Those letters are not in the rack."); rl.prompt(); return; }
@@ -68,6 +76,7 @@ rl.on("line", (line: string) => {
   else if (DICT.has(rev)) { pts *= 2; flips++; console.log("FLIP! " + word.toUpperCase() + " <-> " + rev.toUpperCase() + " x2 = " + pts + " pts"); }
   else console.log("OK " + word.toUpperCase() + " = " + pts + " pts");
   if (word.length === RACKS[rackIdx].length) { pts += 50; console.log("FULL RACK +50!"); }
+  if (pts > bestPts) { bestPts = pts; bestWord = word; }
   score += pts; foundCount++; found.add(word);
   console.log("Score: " + score);
   rl.prompt();
