@@ -2,8 +2,14 @@
 
 # FLIPWORDS — The Backwards Word Hunt
 
-A small, self-contained browser word game. Open `index.html` and play —
-no build step, no server, no network connection needed.
+A small, self-contained browser word game. Serve it locally and play —
+no build step, no library, no network connection needed:
+
+```
+node serve.ts        # then open http://localhost:8080
+```
+
+(or just open `game/index.html` in a browser.)
 
 ## The wordplay at its heart
 
@@ -51,4 +57,16 @@ game works fully offline.
 
 ## Files
 
-- `index.html` — the whole game: markup, styles and logic in one file.
+- `game/index.html` — the whole game: markup, styles and logic in one file.
+  It also stages screenshot scenes for the judge via `?shot=start|play|end`
+  (see `shots.json`).
+- `screenshots/` — 1-start.jpg (the intro), 2-play.jpg (a rack in play,
+  flips found), 3-end.jpg (the final grade screen).
+- `main.ts` — the hand-in program: copies `game/` and `screenshots/` to the
+  output directory and writes `dossier.json` with the vendored library.
+- `serve.ts` — a tiny local server for `game/` (development only).
+- `vendor/makefun-game.ts` — the make.fun dossier library from the kit.
+
+![Start screen](screenshots/1-start.jpg)
+![A rack in play](screenshots/2-play.jpg)
+![Final grade](screenshots/3-end.jpg)
